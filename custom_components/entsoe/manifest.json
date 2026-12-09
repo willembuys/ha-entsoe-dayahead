@@ -1,11 +1,11 @@
 {
   "domain": "entsoe",
   "name": "ENTSO-e Transparency Platform",
-  "codeowners": ["@JaccoR"],
+  "codeowners": ["@JaccoR", "@willembuys"],
   "config_flow": true,
-  "documentation": "https://github.com/JaccoR/hass-entso-e",
+  "documentation": "https://github.com/willembuys/ha-entsoe-dayahead",
   "iot_class": "cloud_polling",
-  "issue_tracker": "https://github.com/JaccoR/hass-entso-e/issues",
+  "issue_tracker": "https://github.com/willembuys/ha-entsoe-dayahead/issues",
   "requirements": [],
-  "version": "0.7.5"
+  "version": "0.9.0-beta.1"
 }
