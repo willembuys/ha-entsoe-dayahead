@@ -28,7 +28,7 @@ The integration adds the following sensors:
 
 Search for "ENTSO-e" when adding HACS integrations and add "ENTSO-e Transparency Platform". 
 
-Or use this link to go directly there: [![Or use this link.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=JaccoR&repository=hass-entso-e&category=integration) 
+Or use this link to go directly there: [![Or use this link.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=willembuys&repository=ha-entsoe-dayahead&category=integration) 
 
 Restart Home Assistant and add the integration through Settings. 
 
@@ -47,11 +47,11 @@ The sensors can be added using the integration page.
 2. Search for "entso
 3. Click on the Entso-e to start te configuration flow.
 
- In the config flow you can add your API-key and country and the sensors will automatically be added to your system. There is an optional field for a cost modifyer template and resulting currency.
+In the config flow you can add your API-key and country and the sensors will automatically be added to your system. There is an optional field for a cost modifier template and resulting currency.
 
 ### Cost Modifyer Template
 
-In the optional field `Price Modifyer Template` a template to modify the price to add additional costs (such as fixed costs per kWh and VAT) and currency conversion (based on a currency sensor) can be specified. When left empty, no additional costs are added.
+In the optional field `Price Modifier Template` a template to modify the price to add additional costs (such as fixed costs per kWh and VAT) and currency conversion (based on a currency sensor) can be specified. When left empty, no additional costs are added.
 In this template `now()` always refers start of the hour of that price and `current_price` refers to the price itself. This way day ahead price can be modified to correct for extra costs.
 
 An example template is given below. You can find and share other templates [here](https://github.com/JaccoR/hass-entso-e/discussions/categories/price-modifyer-templates).
@@ -111,22 +111,52 @@ now:
   label: Now
 header:
   show: true
-  title: Electriciteitsprijzen Vandaag (€/kwh)
+  show_states: false
+  title: Electricity prices Today (€/kwh)
 yaxis:
   - decimals: 2
+apex_config:
+  borderWidth: 0
+  tooltip:
+    x:
+      format: dd MMM HH:mm
+    'y':
+      title:
+        formatter: |
+          EVAL: function(seriesName) {
+            return "Price: "
+          }
 series:
   # This is the entity ID with no name configured.
   # When a name is configured it will be sensor.<name>_average_electricity_price.
   - entity: sensor.average_electricity_price
     stroke_width: 2
-    float_precision: 3
+    float_precision: 4
     type: column
     opacity: 1
-    color: ''
+    color_threshold:
+      - value: -1
+        color: A300D6
+      - value: 0
+        color: blue
+      - value: 0.12
+        color: cyan
+      - value: 0.17
+        color: green
+      - value: 0.22
+        color: orange
+      - value: 0.27
+        color: red
+      - value: 0.32
+        color: magenta
+      - value: 0.4
+        color: black
     data_generator: |
       return entity.attributes.prices.map((entry) => { 
       return [new Date(entry.time), entry.price];
       });
+experimental:
+  color_threshold: true
 
 ```
 
